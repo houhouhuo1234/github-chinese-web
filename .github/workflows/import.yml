@@ -1,0 +1,119 @@
+name: Import web build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch built files
+        run: |
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/index.html?sharecode=A44YKT26OU" -o "index.html"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/styles.css?sharecode=A44YKT26OU" -o "styles.css"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/app.js?sharecode=A44YKT26OU" -o "app.js"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/dictionary.js?sharecode=A44YKT26OU" -o "dictionary.js"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/bookmarklet.js?sharecode=A44YKT26OU" -o "bookmarklet.js"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/github-chinese.user.js?sharecode=A44YKT26OU" -o "github-chinese.user.js"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/bookmarklet.txt?sharecode=A44YKT26OU" -o "bookmarklet.txt"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/icon-192.png?sharecode=A44YKT26OU" -o "icon-192.png"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/icon-512.png?sharecode=A44YKT26OU" -o "icon-512.png"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/LICENSE?sharecode=A44YKT26OU" -o "LICENSE"
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/README.md?sharecode=A44YKT26OU" -o "README.md"
+          cat > icon.svg <<'GHCN_EOF'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0969da"/><g fill="#ffffff"><rect x="40" y="34" width="8" height="8"/><rect x="48" y="34" width="8" height="8"/><rect x="56" y="34" width="8" height="8"/><rect x="64" y="34" width="8" height="8"/><rect x="72" y="34" width="8" height="8"/><rect x="80" y="34" width="8" height="8"/><rect x="88" y="34" width="8" height="8"/><rect x="40" y="42" width="8" height="8"/><rect x="88" y="42" width="8" height="8"/><rect x="40" y="50" width="8" height="8"/><rect x="64" y="50" width="8" height="8"/><rect x="88" y="50" width="8" height="8"/><rect x="40" y="58" width="8" height="8"/><rect x="64" y="58" width="8" height="8"/><rect x="88" y="58" width="8" height="8"/><rect x="40" y="66" width="8" height="8"/><rect x="48" y="66" width="8" height="8"/><rect x="56" y="66" width="8" height="8"/><rect x="64" y="66" width="8" height="8"/><rect x="72" y="66" width="8" height="8"/><rect x="80" y="66" width="8" height="8"/><rect x="88" y="66" width="8" height="8"/><rect x="64" y="74" width="8" height="8"/><rect x="64" y="82" width="8" height="8"/><rect x="64" y="90" width="8" height="8"/><rect x="64" y="98" width="8" height="8"/></g></svg>
+GHCN_EOF
+          cat > manifest.json <<'GHCN_EOF'
+{
+  "name": "GitHub 中文汉化器 · 网页版",
+  "short_name": "GHCN 网页版",
+  "description": "基于开源词典的 GitHub 界面简体中文汉化器，网页版与 APP 版两用",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fa",
+  "theme_color": "#0969da",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+GHCN_EOF
+          cat > sw.js <<'GHCN_EOF'
+const CACHE = 'ghcn-v1';
+const FILES = ['./', './index.html', './styles.css', './app.js', './dictionary.js', './bookmarklet.js', './manifest.json', './icon.svg', './github-chinese.user.js', './bookmarklet.txt'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(e.request, copy));
+    return res;
+  }).catch(() => caches.match('./index.html'))));
+});
+GHCN_EOF
+          mkdir -p .github/workflows
+          cat > .github/workflows/pages.yml <<'GHCN_EOF'
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: __DOLLAR__{{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+GHCN_EOF
+          sed -i 's/__DOLLAR__/$/g' .github/workflows/pages.yml
+          rm -f .github/workflows/import.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add github-chinese web build" || true
+          git push
