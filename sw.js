@@ -1,5 +1,5 @@
-const CACHE = 'ghcn-v1';
-const FILES = ['./', './index.html', './styles.css', './app.js', './dictionary.js', './bookmarklet.js', './manifest.json', './icon.svg', './github-chinese.user.js', './bookmarklet.txt'];
+const CACHE = 'ghcn-v2';
+const FILES = ['./', './index.html', './styles.css', './app.js', './dictionary.js', './bookmarklet.js', './bookmarklet.txt', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './github-chinese.user.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

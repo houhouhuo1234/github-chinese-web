@@ -4,21 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0969da">
-  <meta name="description" content="免费开源的 GitHub 界面简体中文汉化器：书签一键汉化、油猴脚本完整汉化、离线词典查询。">
+  <meta name="description" content="免费开源的 GitHub 界面简体中文汉化器：书签一键全站汉化、油猴脚本完整汉化、离线词典查询。">
   <title>GitHub 中文汉化器 · 网页版</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <div class="brand">
-        <img src="icon-192.png" alt="图标" width="34" height="34">
+        <img src="icon.svg" alt="图标" width="34" height="34">
         <div>
           <strong>GitHub 中文汉化器</strong>
-          <span class="sub">网页版 · 免费开源</span>
+          <span class="sub">网页版 · 全站完整汉化</span>
         </div>
       </div>
       <div class="top-actions">
@@ -31,14 +30,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill">MIT 开源 · 无需登录 · 本地运行</span>
+        <span class="pill">MIT 开源 · 无需登录 · 全站 21,838 条词条</span>
         <h1>让 GitHub 界面<br><em>说中文</em></h1>
-        <p>基于开源项目 <a href="https://github.com/setube/github-chinese" target="_blank" rel="noopener">setube/github-chinese</a> 的完整简体中文词典，提供书签一键汉化与油猴脚本全量汉化，不修改你的仓库内容、不上传任何数据。</p>
+        <p>基于开源项目 <a href="https://github.com/setube/github-chinese" target="_blank" rel="noopener">setube/github-chinese</a> 的完整简体中文词典，提供书签一键全站汉化与油猴脚本完整汉化，不修改你的仓库内容、不上传任何数据。</p>
         <div class="hero-actions">
-          <a id="drag-bookmark" class="btn btn-primary" href="#" draggable="true">📌 拖到书签栏（一键汉化）</a>
-          <a id="download-userjs" class="btn btn-secondary" href="github-chinese.user.js" download>⬇ 下载油猴脚本（完整版）</a>
+          <a id="drag-bookmark" class="btn btn-primary" href="#" draggable="true">📌 拖到书签栏（全站一键汉化）</a>
+          <a id="download-userjs" class="btn btn-secondary" href="https://raw.githubusercontent.com/houhouhuo1234/github-chinese-web/main/github-chinese.user.js" target="_blank" rel="noopener">⬇ 从 GitHub 下载完整版油猴脚本</a>
         </div>
-        <p class="hint">拖拽前请先在浏览器按 <kbd>Ctrl+Shift+B</kbd> 显示书签栏；打开 github.com 后点击书签即可汉化，再点一次恢复英文。</p>
+        <p class="hint">拖拽前请先在浏览器按 <kbd>Ctrl+Shift+B</kbd> 显示书签栏；打开 github.com 后点击书签即可自动加载全量词典并汉化，再点一次恢复英文。想让全站页面自动汉化（无需每次点击），请按下方步骤安装 Tampermonkey。</p>
       </div>
       <div class="hero-card" aria-label="汉化效果预览">
         <div class="fake-browser">
@@ -62,20 +61,47 @@
       </div>
     </section>
 
-    <section class="section">
-      <h2>三种安装方式</h2>
+    <section class="section" id="full-guide">
+      <div class="section-head">
+        <h2>全站完整汉化 · 油猴脚本安装步骤（推荐）</h2>
+        <span class="muted">一次安装，打开 github.com 自动汉化</span>
+      </div>
       <div class="grid-3">
         <article class="card">
           <span class="num">1</span>
-          <h3>书签一键汉化</h3>
-          <p>把上方蓝色按钮拖到书签栏，打开 <code>github.com</code> 后点击书签立即汉化；再次点击恢复英文。内置 500 条核心高频词条，无需任何扩展。</p>
+          <h3>安装 Tampermonkey</h3>
+          <p>在 Chrome / Edge / Firefox 扩展商店搜索并安装 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey（油猴）</a> 浏览器扩展。</p>
+          <a class="text-btn" href="https://www.tampermonkey.net/" target="_blank" rel="noopener">前往 Tampermonkey 官网 ↗</a>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>在 GitHub 下载完整版脚本</h3>
+          <p>从本仓库下载 <code>github-chinese.user.js</code>（含 21,838 条完整词条），也可直接点击右上角「Raw / Download」保存。</p>
+          <a class="text-btn" href="https://github.com/houhouhuo1234/github-chinese-web/blob/main/github-chinese.user.js" target="_blank" rel="noopener">在 GitHub 查看脚本 ↗</a>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>导入并启用</h3>
+          <p>把下载的 <code>.user.js</code> 拖进浏览器，或打开 Tampermonkey「管理面板 → 添加新脚本」粘贴全部内容并保存；刷新 github.com 即完成全站汉化。</p>
+          <a class="text-btn" href="https://raw.githubusercontent.com/houhouhuo1234/github-chinese-web/main/github-chinese.user.js" target="_blank" rel="noopener">直接打开 .user.js 原文 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>其他使用方式</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>书签一键汉化（全量词典）</h3>
+          <p>把上方蓝色按钮拖到书签栏，在 <code>github.com</code> 点击即可：先用 500 条核心词条即时汉化，再自动从 GitHub 拉取全量 21,838 条词典完成全站替换；再次点击恢复英文。无需安装扩展。</p>
           <button type="button" class="text-btn" id="copy-bookmark">复制书签代码</button>
         </article>
         <article class="card">
           <span class="num">2</span>
-          <h3>油猴脚本完整汉化</h3>
-          <p>安装 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> 后，下载并导入本页的 <code>github-chinese.user.js</code>，自动覆盖 21,000+ 条词条，支持动态加载页面。</p>
-          <a class="text-btn" href="github-chinese.user.js" download>下载 .user.js</a>
+          <h3>油猴脚本自动汉化</h3>
+          <p>按上方三步安装后，脚本覆盖 <code>github.com</code>、<code>gist.github.com</code> 等页面，支持动态加载内容（含 AJAX 新元素），无需每次点击书签。</p>
+          <a class="text-btn" href="https://raw.githubusercontent.com/houhouhuo1234/github-chinese-web/main/github-chinese.user.js" target="_blank" rel="noopener">下载 .user.js</a>
         </article>
         <article class="card">
           <span class="num">3</span>
@@ -100,12 +126,12 @@
 
     <section class="section note">
       <h2>隐私与许可</h2>
-      <p>所有汉化与查询均在你的浏览器本地完成，不收集、不上传任何数据；仅替换 GitHub 界面文案，跳过代码、README 与评论等区域。词典来自 <a href="https://github.com/setube/github-chinese" target="_blank" rel="noopener">setube/github-chinese</a>（MIT License），本仓库同样以 MIT 许可开源并保留原作者署名。</p>
+      <p>所有汉化与查询均在你的浏览器本地完成，不收集、不上传任何数据；书签脚本仅从 GitHub 仓库读取公开词典文件以升级为全量词条。仅替换 GitHub 界面文案，跳过代码、README 与评论等区域。词典来自 <a href="https://github.com/setube/github-chinese" target="_blank" rel="noopener">setube/github-chinese</a>（MIT License），本仓库同样以 MIT 许可开源并保留原作者署名。</p>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap">GitHub 中文汉化器 · 网页版 · <a href="https://github.com/houhouhuo1234/github-chinese-app" target="_blank" rel="noopener">前往 APP 版 ↗</a></div>
+    <div class="wrap">GitHub 中文汉化器 · 网页版 · <a href="https://github.com/houhouhuo1234/github-chinese-web" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
   </footer>
 
   <div id="toast" class="toast" role="status"></div>
