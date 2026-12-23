@@ -1,0 +1,22 @@
+name: Patch userscript duplicate-instance guard
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch fixed userscript v1.0.2
+        run: |
+          curl -fsSL "https://github-chinese-web.app.workbuddy.host/github-chinese.user.js?sharecode=A44YKT26OU" -o "github-chinese.user.js"
+          grep -q "@version      1.0.2" "github-chinese.user.js"
+          rm -f .github/workflows/update_fix2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Prevent duplicate userscript instances from toggling page back to English (v1.0.2)" || true
+          git push
