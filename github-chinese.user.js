@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         GitHub 中文汉化器（网页/APP 版）
+// @name         GitHub 中文汉化器
 // @namespace    https://github.com/houhouhuo1234
-// @version      1.0.0
+// @version      1.0.1
 // @description  基于 setube/github-chinese (MIT) 简体中文词典的 GitHub 界面汉化器，支持 github.com / gist.github.com / GitHub Enterprise
 // @author       houhouhuo1234
 // @match        https://github.com/*
@@ -9,7 +9,7 @@
 // @match        https://github.statuspage.io/*
 // @grant        none
 // @license      MIT
-// @run-at       document-start
+// @run-at       document-idle
 // ==/UserScript==
 
 /* 词典版权归 setube/github-chinese 贡献者所有（MIT License）。
@@ -19,7 +19,7 @@ window.__GHCN_DICT__ = {"GitHub for Teams":"GitHub 团队版","GitHub for teams"
 
 (function(){
   if (window.__GHCN_ACTIVE__) { window.__GHCN_ACTIVE__(); return; }
-  var D = window.__GHCN_DICT__ || {};
+  function D(){ return window.__GHCN_DICT__ || {}; }
   var S = { 'script':1,'style':1,'noscript':1,'textarea':1,'code':1,'pre':1,'svg':1,'option':1 };
   var SKIP_SEL = ['code','pre','textarea','.markdown-body','[data-testid="comment-body"]','.react-code-lines','.js-file-line'];
   var ATTRS = ['aria-label','title','placeholder','alt'];
@@ -29,11 +29,13 @@ window.__GHCN_DICT__ = {"GitHub for Teams":"GitHub 团队版","GitHub for teams"
   function transl(s){
     var t = s.trim();
     if (!t || t.length < 2 || t.length > 200) return s;
-    var hit = D[t];
+    var norm = t.replace(/\s+/g, ' ');
+    var hit = D()[t] || D()[norm];
     if (!hit) return s;
-    var lead = s.slice(0, s.indexOf(t));
-    var tail = s.slice(s.indexOf(t) + t.length);
-    return lead + hit + tail;
+    var pos = s.indexOf(t);
+    if (pos < 0) pos = s.indexOf(norm);
+    if (pos < 0) return s;
+    return s.slice(0, pos) + hit + s.slice(pos + (pos === s.indexOf(t) ? t.length : norm.length));
   }
   function inSkip(node){
     var p = node.parentElement;
@@ -66,7 +68,7 @@ window.__GHCN_DICT__ = {"GitHub for Teams":"GitHub 团队版","GitHub for teams"
       if (inSkip(el)) continue;
       for (var a = 0; a < ATTRS.length; a++) {
         var name = ATTRS[a], val = el.getAttribute(name);
-        if (val && D[val.trim()]) {
+        if (val && D()[val.trim()]) {
           if (!el.dataset.ghcnOrig) el.dataset.ghcnOrig = '{}';
           var origs;
           try { origs = JSON.parse(el.dataset.ghcnOrig); } catch(e) { origs = {}; }
@@ -79,6 +81,7 @@ window.__GHCN_DICT__ = {"GitHub for Teams":"GitHub 团队版","GitHub for teams"
     }
   }
   function restore(){
+    if (!document.body) return;
     seen = new WeakMap();
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var n;
@@ -98,19 +101,31 @@ window.__GHCN_DICT__ = {"GitHub for Teams":"GitHub 团队版","GitHub for teams"
     count = 0;
   }
   window.__GHCN_ACTIVE__ = function(){
+    if (!document.body) return;
     if (document.body.dataset.ghcnState === 'on') { restore(); document.body.dataset.ghcnState = 'off'; }
     else { walk(document.body); document.body.dataset.ghcnState = 'on'; }
     console.log('[GHCN] 状态:', document.body.dataset.ghcnState, '替换次数:', count);
   };
-  walk(document.body);
-  document.body.dataset.ghcnState = 'on';
-  var mo = new MutationObserver(function(muts){
-    for (var i = 0; i < muts.length; i++) {
-      var m = muts[i];
-      if (m.addedNodes.length) for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
-      if (m.type === 'characterData') walk(m.target.parentElement || document.body);
-    }
-  });
-  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-  console.log('[GHCN] 已汉化页面，词条数:', Object.keys(D).length, '替换次数:', count);
+  window.__GHCN_REAPPLY__ = function(){ if (document.body) { restore(); walk(document.body); document.body.dataset.ghcnState = 'on'; } };
+  function init(){
+    if (!document.body) return;
+    if (document.body.dataset.ghcnState === 'on' && window.__GHCN_REAPPLY__) { window.__GHCN_REAPPLY__(); return; }
+    walk(document.body);
+    document.body.dataset.ghcnState = 'on';
+    var mo = new MutationObserver(function(muts){
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.addedNodes.length) for (var j = 0; j < m.addedNodes.length; j++) {
+          var an = m.addedNodes[j];
+          if (an.nodeType === 3) walk(an.parentElement || document.body);
+          else walk(an);
+        }
+        if (m.type === 'characterData') walk(m.target.parentElement || document.body);
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    console.log('[GHCN] 已汉化页面，当前词条数:', Object.keys(D()).length, '替换次数:', count);
+  }
+  if (document.body) init();
+  else document.addEventListener('DOMContentLoaded', init, {once:true});
 })();
