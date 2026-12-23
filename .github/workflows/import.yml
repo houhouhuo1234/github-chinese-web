@@ -23,94 +23,10 @@ jobs:
           curl -fsSL "https://github-chinese-web.app.workbuddy.host/icon-512.png?sharecode=A44YKT26OU" -o "icon-512.png"
           curl -fsSL "https://github-chinese-web.app.workbuddy.host/LICENSE?sharecode=A44YKT26OU" -o "LICENSE"
           curl -fsSL "https://github-chinese-web.app.workbuddy.host/README.md?sharecode=A44YKT26OU" -o "README.md"
-          cat > icon.svg <<'GHCN_EOF'
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0969da"/><g fill="#ffffff"><rect x="40" y="34" width="8" height="8"/><rect x="48" y="34" width="8" height="8"/><rect x="56" y="34" width="8" height="8"/><rect x="64" y="34" width="8" height="8"/><rect x="72" y="34" width="8" height="8"/><rect x="80" y="34" width="8" height="8"/><rect x="88" y="34" width="8" height="8"/><rect x="40" y="42" width="8" height="8"/><rect x="88" y="42" width="8" height="8"/><rect x="40" y="50" width="8" height="8"/><rect x="64" y="50" width="8" height="8"/><rect x="88" y="50" width="8" height="8"/><rect x="40" y="58" width="8" height="8"/><rect x="64" y="58" width="8" height="8"/><rect x="88" y="58" width="8" height="8"/><rect x="40" y="66" width="8" height="8"/><rect x="48" y="66" width="8" height="8"/><rect x="56" y="66" width="8" height="8"/><rect x="64" y="66" width="8" height="8"/><rect x="72" y="66" width="8" height="8"/><rect x="80" y="66" width="8" height="8"/><rect x="88" y="66" width="8" height="8"/><rect x="64" y="74" width="8" height="8"/><rect x="64" y="82" width="8" height="8"/><rect x="64" y="90" width="8" height="8"/><rect x="64" y="98" width="8" height="8"/></g></svg>
-GHCN_EOF
-          cat > manifest.json <<'GHCN_EOF'
-{
-  "name": "GitHub 中文汉化器 · 网页版",
-  "short_name": "GHCN 网页版",
-  "description": "基于开源词典的 GitHub 界面简体中文汉化器，网页版与 APP 版两用",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f6f8fa",
-  "theme_color": "#0969da",
-  "lang": "zh-CN",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
-}
-GHCN_EOF
-          cat > sw.js <<'GHCN_EOF'
-const CACHE = 'ghcn-v1';
-const FILES = ['./', './index.html', './styles.css', './app.js', './dictionary.js', './bookmarklet.js', './manifest.json', './icon.svg', './github-chinese.user.js', './bookmarklet.txt'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-    const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(e.request, copy));
-    return res;
-  }).catch(() => caches.match('./index.html'))));
-});
-GHCN_EOF
-          mkdir -p .github/workflows
-          cat > .github/workflows/pages.yml <<'GHCN_EOF'
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: ["main"]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: __DOLLAR__{{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-GHCN_EOF
-          sed -i 's/__DOLLAR__/$/g' .github/workflows/pages.yml
+          echo "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDk2OWRhIi8+PGcgZmlsbD0iI2ZmZmZmZiI+PHJlY3QgeD0iNDAiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNTYiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNzIiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODAiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDAiIHk9IjQyIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODgiIHk9IjQyIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDAiIHk9IjUwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjUwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODgiIHk9IjUwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDAiIHk9IjU4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjU4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODgiIHk9IjU4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDAiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNDgiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNTYiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNzIiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODAiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODgiIHk9IjY2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9Ijc0IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjgyIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9IjkwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iNjQiIHk9Ijk4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PC9nPjwvc3ZnPg0K" | base64 -d > "icon.svg"
+          echo "ew0KICAibmFtZSI6ICJHaXRIdWIg5Lit5paH5rGJ5YyW5ZmoIMK3IOe9kemhteeJiCIsDQogICJzaG9ydF9uYW1lIjogIkdIQ04g572R6aG154mIIiwNCiAgImRlc2NyaXB0aW9uIjogIuWfuuS6juW8gOa6kOivjeWFuOeahCBHaXRIdWIg55WM6Z2i566A5L2T5Lit5paH5rGJ5YyW5Zmo77yM572R6aG154mI5LiOIEFQUCDniYjkuKTnlKgiLA0KICAic3RhcnRfdXJsIjogIi4vIiwNCiAgInNjb3BlIjogIi4vIiwNCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsDQogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmNmY4ZmEiLA0KICAidGhlbWVfY29sb3IiOiAiIzA5NjlkYSIsDQogICJsYW5nIjogInpoLUNOIiwNCiAgImljb25zIjogWw0KICAgIHsNCiAgICAgICJzcmMiOiAiaWNvbi5zdmciLA0KICAgICAgInNpemVzIjogImFueSIsDQogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwNCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSINCiAgICB9LA0KICAgIHsNCiAgICAgICJzcmMiOiAiaWNvbi0xOTIucG5nIiwNCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwNCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsDQogICAgICAicHVycG9zZSI6ICJhbnkgbWFza2FibGUiDQogICAgfSwNCiAgICB7DQogICAgICAic3JjIjogImljb24tNTEyLnBuZyIsDQogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsDQogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLA0KICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIg0KICAgIH0NCiAgXQ0KfQ==" | base64 -d > "manifest.json"
+          echo "Y29uc3QgQ0FDSEUgPSAnZ2hjbi12MSc7DQpjb25zdCBGSUxFUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vc3R5bGVzLmNzcycsICcuL2FwcC5qcycsICcuL2RpY3Rpb25hcnkuanMnLCAnLi9ib29rbWFya2xldC5qcycsICcuL21hbmlmZXN0Lmpzb24nLCAnLi9pY29uLnN2ZycsICcuL2dpdGh1Yi1jaGluZXNlLnVzZXIuanMnLCAnLi9ib29rbWFya2xldC50eHQnXTsNCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMub3BlbihDQUNIRSkudGhlbihjID0+IFByb21pc2UuYWxsKEZJTEVTLm1hcChmID0+IGMuYWRkKGYpLmNhdGNoKCgpID0+IHt9KSkpKS50aGVuKCgpID0+IHNlbGYuc2tpcFdhaXRpbmcoKSkpOyB9KTsNCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBlID0+IHsgZS53YWl0VW50aWwoY2FjaGVzLmtleXMoKS50aGVuKGtzID0+IFByb21pc2UuYWxsKGtzLmZpbHRlcihrID0+IGsgIT09IENBQ0hFKS5tYXAoayA9PiBjYWNoZXMuZGVsZXRlKGspKSkpLnRoZW4oKCkgPT4gc2VsZi5jbGllbnRzLmNsYWltKCkpKTsgfSk7DQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZSA9PiB7DQogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOw0KICBlLnJlc3BvbmRXaXRoKGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsNCiAgICBjb25zdCBjb3B5ID0gcmVzLmNsb25lKCk7DQogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsNCiAgICByZXR1cm4gcmVzOw0KICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOw0KfSk7DQo=" | base64 -d > "sw.js"
+          echo "bmFtZTogRGVwbG95IHRvIEdpdEh1YiBQYWdlcwoKb246CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbIm1haW4iXQogIHdvcmtmbG93X2Rpc3BhdGNoOgoKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHJlYWQKICBwYWdlczogd3JpdGUKICBpZC10b2tlbjogd3JpdGUKCmNvbmN1cnJlbmN5OgogIGdyb3VwOiAicGFnZXMiCiAgY2FuY2VsLWluLXByb2dyZXNzOiBmYWxzZQoKam9iczoKICBkZXBsb3k6CiAgICBlbnZpcm9ubWVudDoKICAgICAgbmFtZTogZ2l0aHViLXBhZ2VzCiAgICAgIHVybDogJHt7IHN0ZXBzLmRlcGxveW1lbnQub3V0cHV0cy5wYWdlX3VybCB9fQogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gbmFtZTogQ2hlY2tvdXQKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CiAgICAgIC0gbmFtZTogU2V0dXAgUGFnZXMKICAgICAgICB1c2VzOiBhY3Rpb25zL2NvbmZpZ3VyZS1wYWdlc0B2NQogICAgICAtIG5hbWU6IFVwbG9hZCBhcnRpZmFjdAogICAgICAgIHVzZXM6IGFjdGlvbnMvdXBsb2FkLXBhZ2VzLWFydGlmYWN0QHYzCiAgICAgICAgd2l0aDoKICAgICAgICAgIHBhdGg6ICIuIgogICAgICAtIG5hbWU6IERlcGxveSB0byBHaXRIdWIgUGFnZXMKICAgICAgICBpZDogZGVwbG95bWVudAogICAgICAgIHVzZXM6IGFjdGlvbnMvZGVwbG95LXBhZ2VzQHY0Cg==" | base64 -d > ".github/workflows/pages.yml"
           rm -f .github/workflows/import.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
