@@ -1,0 +1,97 @@
+javascript:(function(){var D={"Pull Request Artifacts":"拉取请求附件","Upgrade plan":"升级计划","Clear status":"清除状态","Either an":"必须设置","Emoji":"表情符号","or a":"或","is required.":"其中之一。","What's happening":"近况","What's happening?":"近况如何？","What’s happening":"近况","What’s happening?":"近况如何？","Busy":"忙碌","I may be slow to respond.":"我可能回复较慢。","Expiration":"过期时间","Clear status after":"状态清除时间","Visible to":"可见范围","Everyone":"所有人","Loading user status":"正在加载用户状态","Select an Emoji":"选择表情符号","Select an emoji":"选择表情符号","Filter Emojis":"筛选表情符号","Clear emoji":"清除表情符号","Suggestions":"建议","On vacation":"休假中","Out sick":"病假中","Working from home":"居家办公","Focusing":"专注中","Feature Preview":"功能预览","Available Feature Previews":"可用的功能预览","Close the feature preview dialog":"关闭功能预览对话框","Feature preview dialog":"功能预览对话框","Loading feature preview item":"正在加载功能预览项","Feature enabled":"功能已启用","Feature disabled":"功能已禁用","Give feedback":"提供反馈","Feature disabled.":"功能已禁用。","Please":"请","give feedback":"提供反馈","so we can improve it!":"以便我们改进！","Changes saved! Please":"更改已保存！请","reload":"重新加载","the page to view the changes.":"页面以查看更改。","New Files Changed Experience":"已更改的文件新体验","New Files Changed Perf Experiment":"已更改的文件新体验性能实验","Rich Jupyter Notebook Diffs":"Jupyter Notebook 富差异","Command Palette":"命令面板","Organization Custom Instructions":"组织自定义说明","New Pull Requests Dashboard":"拉取请求新仪表板","New Dashboard Experience":"仪表板新体验","New Issue Timeline":"新的议题时间线","Slash Commands":"斜杠命令","Increase contrast":"提高对比度","Light mode":"浅色模式","Dark mode":"深色模式","Keyboard shortcuts":"键盘快捷方式","Site-wide shortcuts":"全站快捷方式","View all keyboard shortcuts":"查看全部键盘快捷方式","or":"或","then":"再按","Hold":"按住","hold":"按住","or hold":"或按住","and click":"并单击","File tree":"文件树","Navigating a Project":"浏览项目","Manipulating a Project":"操作项目","Commit list":"提交列表","Browsing commits":"浏览提交","Network graph":"网络图","Pull request list":"拉取请求列表","Pull request - Conversation tab":"拉取请求 - 对话标签页","Pull request - Files changed tab":"拉取请求 - 已更改的文件标签页","Checks":"检查","Code view":"代码视图","Commits":"提交","Copilot Chat":"Copilot 聊天","GitHub (site-wide)":"GitHub（全站）","Global navigation":"全局导航","Issues: issue body":"议题：议题正文","Issue creation":"创建议题","Issues: issue viewer":"议题：议题查看器","Item pickers":"项选择器","Issue and pull request lists":"议题和拉取请求列表","List views":"列表视图","Markdown editor":"Markdown 编辑器","Pull Requests: 'files changed' view":"拉取请求：“已更改的文件”视图","Pull Requests: conversations":"拉取请求：对话","Pull Requests: file tree":"拉取请求：文件树","Pull Requests: diff view":"拉取请求：差异视图","Repository label":"存储库标签","Dashboard lists":"仪表板列表","Sub-issues":"子议题","Open search bar":"打开搜索栏","Focus search bar":"聚焦搜索栏","Open command palette in command mode":"以命令模式打开命令面板","Go to notifications":"转到通知","Go to dashboard":"转到仪表板","Go to your issues":"转到你的议题","Go to your pull requests":"转到你的拉取请求","Go to your repositories":"转到你的存储库","Bring up this help dialog":"打开此帮助对话框","Show keyboard shortcuts dialog":"显示键盘快捷方式对话框","Move selection down":"向下移动选中项","Move selection up":"向上移动选中项","Toggle selection":"切换选中状态","Open selection":"打开选中项","Show hovercard":"显示悬停卡片","Open repository switcher":"打开存储库切换器","Open in codespace":"在代码空间中打开","Open in github.dev editor":"在 github.dev 编辑器中打开","Focus secondary search bar":"聚焦次级搜索栏","Go to Code":"转到代码","Go to Issues":"转到议题","Go to Pull Requests":"转到拉取请求","Go to Actions":"转到操作","Go to Projects":"转到项目","Go to Wiki":"转到 Wiki","Go to Discussions":"转到讨论","Go to code":"转到代码","Go to issues":"转到议题","Go to pull requests":"转到拉取请求","Go to actions":"转到操作","Go to agents":"转到智能体","Go to discussions":"转到讨论","Go to insights":"转到洞察","Go to models":"转到模型","Go to projects":"转到项目","Go to security":"转到安全","Go to settings":"转到设置","Go to wiki":"转到 Wiki","Focus previous row":"聚焦上一行","Focus next row":"聚焦下一行","Collapse row, or focus parent row":"折叠行，或聚焦父行","Expand row, or focus child row":"展开行，或聚焦子行","Find next":"查找下一个","Find previous":"查找上一个","Find selection":"查找所选内容","Next item":"下一项","Previous item":"上一项","Highlight line":"高亮行","Inspect symbol":"检查符号","Open cursor navigation help":"打开光标导航帮助","Open in github.dev":"在 github.dev 中打开","Open in github.dev (new window)":"在 github.dev 中打开（新窗口）","Open line menu":"打开行菜单","Open ref selector":"打开引用选择器","Page down":"向下翻页","Page up":"向上翻页","Get permalink":"获取永久链接","Toggle edit/preview":"切换编辑/预览","Toggle focused pane":"切换焦点窗格","Toggle symbols panel":"切换符号面板","Toggle file tree":"切换文件树","Toggle comments":"切换评论","Create permalink":"创建永久链接","Open find and search on selection":"打开查找并搜索所选内容","Expand URL to its canonical form":"将 URL 展开为规范形式","Parent commit":"父提交","Other parent commit":"另一个父提交","Close form":"关闭表单","Go to usage":"转到使用情况","Go to workflow file":"转到工作流文件","Toggle timestamps in logs":"切换日志时间戳","Toggle fullscreen logs":"切换全屏日志","Exit fullscreen logs":"退出全屏日志","Actions main view search bar":"操作主视图搜索栏","Open command palette":"打开命令面板","Focus filter field":"聚焦筛选器字段","Move cell focus to the left":"将单元格焦点左移","Move cell focus to the right":"将单元格焦点右移","Move cell focus up":"将单元格焦点上移","Move cell focus down":"将单元格焦点下移","Move focus to/from side panel":"将焦点移入/移出侧边栏","Cancel editing for the focused cell":"取消编辑所聚焦的单元格","Fill selected cells down":"向下填充所选单元格","Open row actions menu":"打开行操作菜单","Open selected item":"打开所选项","Archive items":"存档项","Save view":"保存视图","Submit comment":"提交评论","Preview comment":"预览评论","Open saved replies":"打开已保存回复","Submit comment and close issue":"提交评论并关闭议题","Filter by author":"按作者筛选","Filter by or edit assignees":"按受理人筛选或编辑受理人","Filter by or edit labels":"按标签筛选或编辑标签","Filter by or edit projects":"按项目筛选或编辑项目","Filter by or edit milestones":"按里程碑筛选或编辑里程碑","Filter by or edit issue type":"按议题类型筛选或编辑议题类型","Edit linked issues or pull requests":"编辑链接的议题或拉取请求","Reply (quoting selected text)":"回复（引用所选文本）","Add existing issue as sub-issue":"将现有议题添加为子议题","Edit parent":"编辑父议题","Assign parent":"指定父议题","Edit parent issue":"编辑父议题","Add or change parent issue":"添加或更改父议题","Add or change blocked by":"添加或更改被阻止关系","Add or change blocking":"添加或更改阻止关系","Add or change relates to":"添加或更改相关议题","Add or change security alert":"添加或更改安全警报","Open Write with Copilot panel":"打开 Copilot 编写面板","Open issue creation in fullscreen":"全屏创建议题","Submit and create more":"提交并继续创建","Focus next issue":"聚焦下一个议题","Focus previous issue":"聚焦上一个议题","Mark selected issues as read":"将所选议题标记为已读","Mark selected issues as unread":"将所选议题标记为未读","Open assignees panel":"打开受理人面板","Open author panel":"打开作者面板","Open development panel":"打开开发面板","Open fields panel":"打开字段面板","Open issue type panel":"打开议题类型面板","Open labels panel":"打开标签面板","Open milestone panel":"打开里程碑面板","Open projects panel":"打开项目面板","Open focused item":"打开所聚焦的项","Toggle focused item selection":"切换所聚焦项的选中状态","Focus next list item":"聚焦下一个列表项","Focus previous list item":"聚焦上一个列表项","Open manage item dialog":"打开项管理对话框","Focus next issue or pull request":"聚焦下一个议题或拉取请求","Focus previous issue or pull request":"聚焦上一个议题或拉取请求","Focus next pull request":"聚焦下一个拉取请求","Focus previous pull request":"聚焦上一个拉取请求","Open focused issue or pull request":"打开所聚焦的议题或拉取请求","Request reviewers":"请求审查者","Open commits list":"打开提交列表","Open files list":"打开文件列表","Next commit":"下一个提交","Previous commit":"上一个提交","Show or hide annotations":"显示或隐藏注释","Show or hide comments":"显示或隐藏评论","Submit a review comment":"提交审查评论","Open the commit menu":"打开提交菜单","Focus file tree filter":"聚焦文件树筛选器","Go to next commit":"转到下一个提交","Go to previous commit":"转到上一个提交","Open commit selector":"打开提交选择器","Submit comment and review":"提交评论和审查","Focus file tree":"聚焦文件树","Close find":"关闭查找","Jump to next result":"跳到下一个结果","Jump to previous result":"跳到上一个结果","Open find":"打开查找","Add comment on line":"在此行添加评论","Navigate downstack":"在堆栈中向下导航","Navigate upstack":"在堆栈中向上导航","Mute thread":"静音线程","Scroll left":"向左滚动","Scroll right":"向右滚动","Scroll up":"向上滚动","Scroll down":"向下滚动","Toggle visibility of the head labels":"切换分支头标签的显示","Scroll all the way left":"滚动到最左侧","Scroll all the way right":"滚动到最右侧","Scroll all the way up":"滚动到最上方","Scroll all the way down":"滚动到最下方","Continue conversation in immersive":"在沉浸模式中继续对话","Edit last message":"编辑上一条消息","Open Copilot Chat (assistive mode)":"打开 Copilot 聊天（辅助模式）","Open Copilot Chat (immersive mode)":"打开 Copilot 聊天（沉浸模式）","Close Copilot chat":"关闭 Copilot 聊天","Expand/collapse Copilot chat":"展开/折叠 Copilot 聊天","Send message to new conversation":"发送消息到新对话","Minimize or restore chat":"最小化或还原聊天","Focus next item":"聚焦下一项","Go to end":"转到末尾","Go to start":"转到开头","Select multiple items":"选择多个项","Select item":"选择项","Create issue":"创建议题","Submit form":"提交表单","Submit input":"提交输入","Global navigation menu":"全局导航菜单","Open global navigation menu":"打开全局导航菜单","Open menu":"打开菜单","Close menu":"关闭菜单","Breadcrumbs":"面包屑导航","GitHub Breadcrumb":"GitHub 面包屑导航","Show more breadcrumb items":"显示更多面包屑导航项","Command palette":"命令面板","Search or jump to…":"搜索或跳转到…","Search or jump to...":"搜索或跳转到...","Search or jump to":"搜索或跳转到","Type / to search":"按 / 搜索","to search":"搜索","All issues":"全部议题","All pull requests":"全部拉取请求","All repositories":"全部存储库","Your issues":"你的议题","Your pull requests":"你的拉取请求","Your repositories":"你的存储库","Create new…":"新建…","Create new...":"新建...","Create something new":"新建内容","Open user navigation menu":"打开用户导航菜单","Close user navigation menu":"关闭用户导航菜单","Switch repository":"切换存储库","Search repositories":"搜索存储库","Loading repositories...":"正在加载存储库...","Loading repositories…":"正在加载存储库…","No repositories found":"未找到存储库","Notifications":"通知","You have no unread notifications":"没有未读通知","You have unread notifications":"有未读通知","Notifications are disabled":"通知已禁用","Chat with Copilot":"与 Copilot 聊天","Navigate to Copilot":"转到 Copilot","Open Copilot…":"打开 Copilot…","Open Copilot...":"打开 Copilot...","Open Copilot menu":"打开 Copilot 菜单","Open agents panel":"打开智能体面板","Ask Copilot…":"询问 Copilot…","In immersive chat":"在沉浸式聊天中","In a space":"在空间中","About this page":"关于此页面","Download for…":"下载适用于…","Your Copilot":"你的 Copilot","Free":"免费版","Student":"学生版","Pro":"专业版","Pro+":"专业增强版","Meet the new Copilot":"认识全新的 Copilot","Close announcement":"关闭公告","Opening Copilot":"正在打开 Copilot","Agents":"智能体","Recent sessions":"最近的会话","New session":"新建会话","Open Copilot settings":"打开 Copilot 设置","View all sessions":"查看全部会话","Loading recent sessions":"正在加载最近的会话","Sessions couldn’t be loaded":"无法加载会话","No recent sessions":"没有最近的会话","GitHub status":"GitHub 状态","Start a new task with Copilot":"使用 Copilot 开始新任务","Learn more about Copilot cloud agent":"了解 Copilot 云端智能体","Recent tasks":"最近的任务","Tasks couldn’t be loaded":"无法加载任务","uses AI. Check for mistakes.":"使用 AI，请检查是否有误。","Copilot cloud agent":"Copilot 云端智能体","Working":"工作中","Needs attention":"需要处理","Idle":"空闲","New issue":"新建议题","New repository":"新建存储库","Import repository":"导入存储库","New agent session":"新建智能体会话","New agent task":"新建智能体任务","New spark":"新建 Spark","New codespace":"新建代码空间","New doc":"新建文档","New gist":"新建代码片段","New organization":"新建组织","New project":"新建项目","Create new repository":"新建存储库","This organization":"此组织","Home":"首页","Feed":"动态","Pull requests":"拉取请求","Repositories":"存储库","Projects":"项目","Discussions":"讨论","MCP registry":"MCP 注册表","Top repositories":"常用存储库","Search for repositories":"搜索存储库","Close search":"关闭搜索","Show even more":"显示更多","Teams have moved to":"团队已移至","User navigation":"用户导航","Set status":"设置状态","Your status has been updated.":"你的状态已更新。","Your status has been cleared.":"你的状态已清除。","Edit status":"编辑状态","Profile":"个人资料","Stars":"星标","Gists":"代码片段","Organizations":"组织","Sponsors":"赞助","Settings":"设置","Enterprise settings":"企业设置","Copilot settings":"Copilot 设置","Feature preview":"功能预览","Appearance":"外观","Accessibility":"辅助功能","Try Enterprise":"试用企业版","Upgrade":"升级","Privacy Statement":"隐私声明","Status Page":"状态页","My Privacy Choices":"我的隐私选择","Sign out":"退出登录","Sign out...":"退出登录...","Sign out…":"退出登录…","Single sign-on":"单一登录","Staff tools":"员工工具","Admin mode":"管理员模式","Enable site admin actions":"启用站点管理员操作","Failed to toggle site admin mode":"切换站点管理员模式失败","UI service":"UI 服务","Route through the new UI service":"通过新 UI 服务路由","Failed to toggle UI service opt-out":"切换 UI 服务退出状态失败","Your profile":"你的个人资料","Your projects":"你的项目","Your stars":"你的星标","Your gists":"你的代码片段","Your organizations":"你的组织","Your enterprises":"你的企业","Your enterprise":"你的企业","Your sponsors":"你的赞助者","GitHub Website":"GitHub 网站","GitHub Docs":"GitHub 文档","GitHub Support":"GitHub 支持","GitHub Community":"GitHub 社区","Account switcher":"帐户切换器","Add account":"添加帐户","Switch account":"切换帐户","Maximum accounts reached":"已达帐户数量上限","Signed in as":"当前登录帐户","Switch to another account":"切换到其他帐户","Data residency:":"数据驻留：","Viewing as":"当前身份","Users managed by":"用户托管于","UI PREVIEW":"UI 预览","UI PREVIEW: View commit in github-ui":"UI 预览：在 github-ui 中查看提交","Leave UI preview mode":"退出 UI 预览模式","Repository navigation":"存储库导航","Repository":"存储库","Organization":"组织","User":"用户","Local":"本地","Code":"代码","Actions":"操作","Codespaces":"代码空间","Models":"模型","Security and quality":"安全和质量","Insights":"洞察","Thanks for joining!":"感谢加入！","guide to getting started":"入门指南","developer program benefits":"开发人员计划权益","Tell us about an integration":"向我们介绍","Thanks":"感谢","Choose your country/region":"选择你的国家/地区","Select state":"选择州","Select province":"选择省份","GitHub Premium Support":"GitHub 高级支持","GitHub Premium Plus Support":"GitHub 高级增强支持","Protect your business":"保护你的业务","Drive operational efficiency":"提升运营效率","Empower your team":"为团队赋能","Get a quote":"获取报价","Already an existing customer?":"已经是客户？","Discover all features":"了解全部功能","Ensure the reliability of your environment":"确保环境的可靠性","Check your benefits":"查看你的权益","Not a GitHub Enterprise customer yet?":"还不是 GitHub 企业版客户？","Why choose GitHub Premium Support?":"为什么选择 GitHub 高级支持？","GHEC/GHES dual use + GHAS":"GHEC/GHES 同时使用 + GHAS","License seats":"许可席位","Complexity":"复杂度","No ticket SLAs":"无工单 SLA","Support via online ticket submission":"通过在线提交工单获得支持","30 min":"30 分钟","4 hours":"4 小时","24 hours":"24 小时","48 hours":"48 小时","< 8 hours":"< 8 小时","Initial response for urgent requests":"紧急请求的首次响应","Initial response for high requests":"高优先级请求的首次响应","Initial response for normal requests":"普通优先级请求的首次响应","Initial response for low requests":"低优先级请求的首次响应","Support entitlements":"支持权益","Guaranteed service level agreements (SLAs)":"有保障的服务等级协议 (SLA)","20 support entitlement licenses":"20 个支持权益许可证","Priority ticket handling":"工单优先处理","Escalation management":"工单升级管理","Access to premium training content":"访问高级培训内容","Named CRE":"指定 CRE","Per account":"每个帐户","1 training":"1 次培训","Per year":"每年","Additional 20 support entitlement licenses":"额外 20 个支持权益许可证","Incident management":"事件管理","1 virtual training class per year":"每年 1 次线上培训课程","Cloud planning (by request)":"云规划（按需提供）","Compare all features":"比较全部功能","Features on":"功能","Switch plans":"切换计划","How to get started?":"如何开始？","Plan coverage":"计划涵盖范围","Does not include:":"不包括：","Support hours":"支持时间","Initial response time":"首次响应时间","4 hours for High":"高优先级 4 小时","24 hours for Normal":"普通优先级 24 小时","48 hours for Normal":"普通优先级 48 小时","48 hours for Low":"低优先级 48 小时","n/a":"不适用","Access to premium content":"访问高级内容","Members with support entitlements":"拥有支持权益的成员","Dedicated resources":"专属资源","For High and Urgent priority tickets":"适用于高优先级和紧急工单"};window.__GHCN_DICT__=D;
+  if (window.__GHCN_ACTIVE__) { window.__GHCN_ACTIVE__(); return; }
+  var D = window.__GHCN_DICT__ || {};
+  var S = { 'script':1,'style':1,'noscript':1,'textarea':1,'code':1,'pre':1,'svg':1,'option':1 };
+  var SKIP_SEL = ['code','pre','textarea','.markdown-body','[data-testid="comment-body"]','.react-code-lines','.js-file-line'];
+  var ATTRS = ['aria-label','title','placeholder','alt'];
+  var seen = new WeakMap();
+  var rev = new WeakMap();
+  var count = 0;
+  function transl(s){
+    var t = s.trim();
+    if (!t || t.length < 2 || t.length > 200) return s;
+    var hit = D[t];
+    if (!hit) return s;
+    var lead = s.slice(0, s.indexOf(t));
+    var tail = s.slice(s.indexOf(t) + t.length);
+    return lead + hit + tail;
+  }
+  function inSkip(node){
+    var p = node.parentElement;
+    while (p && p !== document.documentElement) {
+      if (S[p.tagName.toLowerCase()]) return true;
+      for (var i = 0; i < SKIP_SEL.length; i++) {
+        try { if (p.matches(SKIP_SEL[i])) return true; } catch(e){}
+      }
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function walk(root){
+    if (!root || root.nodeType !== 1 && root.nodeType !== 11 && root.nodeType !== 9) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = tw.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!node.nodeValue || !/[A-Za-z]/.test(node.nodeValue)) continue;
+      if (inSkip(node)) continue;
+      var orig = seen.get(node);
+      if (orig === undefined) { orig = node.nodeValue; seen.set(node, orig); }
+      var next = transl(orig);
+      if (next !== node.nodeValue) { rev.set(node, {from: orig, to: next}); node.nodeValue = next; count++; }
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[' + ATTRS.join('],[') + ']') : [];
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (inSkip(el)) continue;
+      for (var a = 0; a < ATTRS.length; a++) {
+        var name = ATTRS[a], val = el.getAttribute(name);
+        if (val && D[val.trim()]) {
+          if (!el.dataset.ghcnOrig) el.dataset.ghcnOrig = '{}';
+          var origs;
+          try { origs = JSON.parse(el.dataset.ghcnOrig); } catch(e) { origs = {}; }
+          if (origs[name] === undefined) origs[name] = val;
+          var nextVal = transl(origs[name]);
+          if (nextVal !== val) { el.setAttribute(name, nextVal); count++; }
+          el.dataset.ghcnOrig = JSON.stringify(origs);
+        }
+      }
+    }
+  }
+  function restore(){
+    seen = new WeakMap();
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = tw.nextNode())) {
+      var rec = rev.get(n);
+      if (rec && n.nodeValue === rec.to) n.nodeValue = rec.from;
+    }
+    rev = new WeakMap();
+    var els = document.querySelectorAll('[data-ghcn-orig]');
+    for (var i = 0; i < els.length; i++) {
+      try {
+        var origs = JSON.parse(els[i].dataset.ghcnOrig);
+        for (var a in origs) els[i].setAttribute(a, origs[a]);
+      } catch(e){}
+      delete els[i].dataset.ghcnOrig;
+    }
+    count = 0;
+  }
+  window.__GHCN_ACTIVE__ = function(){
+    if (document.body.dataset.ghcnState === 'on') { restore(); document.body.dataset.ghcnState = 'off'; }
+    else { walk(document.body); document.body.dataset.ghcnState = 'on'; }
+    console.log('[GHCN] 状态:', document.body.dataset.ghcnState, '替换次数:', count);
+  };
+  walk(document.body);
+  document.body.dataset.ghcnState = 'on';
+  var mo = new MutationObserver(function(muts){
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.addedNodes.length) for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      if (m.type === 'characterData') walk(m.target.parentElement || document.body);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  console.log('[GHCN] 已汉化页面，词条数:', Object.keys(D).length, '替换次数:', count);
+})();
